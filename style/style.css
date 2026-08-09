@@ -1,7 +1,7 @@
 /* ==========================================================================
    1. IMPORTS & EXTERNAL RESOURCES
    ========================================================================== */
-@import url("./fonts.css");
+@import url("./font.css");
 
 /* ==========================================================================
    2. CSS RESET & BASE STYLES
@@ -33,14 +33,14 @@ body,
 button,
 input,
 textarea {
-  font-feature-settings: "ss01";
-  font-family: "Vazir", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "ss01" 1, "ss02" 1, "ss03" 1, "calt" 0;
+  font-family: var(--font);
 }
 
 body {
   line-height: 1.6;
   font-size: 1.6rem;
-  background-color: var(--color-white);
+  background-color: var(--color-bg-page);
   color: var(--color-text-main);
   direction: rtl;
   min-height: 100vh;
@@ -63,7 +63,7 @@ a {
   --color-primary-hover: #B91C1C;
   --color-primary-light: rgba(204, 49, 45, 0.08);
   --color-white: #ffffff;
-  --color-bg-page: #ffffff;
+  --color-bg-page: #f2f2f2;
   --color-bg-container: #ffffff;
   --color-bg-sidebar: #f7f7f7;
   --color-bg-input: #f7f7f7;
@@ -73,8 +73,12 @@ a {
   --color-text-secondary: #555555;
   --color-text-muted: #888888;
   --color-border: #ebebeb;
+  --color-border-2: #e6e6e6;
   --color-border-active: #CC312D;
   --color-shadow: rgba(0, 0, 0, 0.04);
+
+  /* Font */
+  --font: "vazir", "Vazirmatn", system-ui, -apple-system, sans-serif;
 
   /* Spacing */
   --space-4: 0.4rem;
@@ -121,8 +125,8 @@ a {
   margin: 0 auto;
   background-color: var(--color-bg-container);
   padding: var(--space-24);
-  border-radius: 2rem;
-  border: 0.1rem solid #ebebeb;
+  border-radius: var(--radius-xl);
+  border: 0.1rem solid var(--color-border);
   box-shadow: 0 1rem 2.5rem -0.5rem rgba(0, 0, 0, 0.03);
 }
 
@@ -230,6 +234,8 @@ a {
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
+  /* Stops the native input intrinsic min-width from blowing out the grid column. */
+  min-width: 0;
 }
 
 .checkout__field--full {
@@ -247,11 +253,12 @@ a {
 .checkout__select,
 .checkout__textarea {
   width: 100%;
+  min-width: 0;
   background-color: var(--color-bg-input);
   border: 0.1rem solid transparent;
   font-size: var(--font-md);
   color: var(--color-text-main);
-  font-family: "Vazir", system-ui, -apple-system, sans-serif;
+  font-family: var(--font);
   transition: var(--transition);
 }
 
@@ -265,6 +272,7 @@ a {
 .checkout__select-wrapper {
   position: relative;
   width: 100%;
+  min-width: 0;
 }
 
 .checkout__select {
@@ -303,6 +311,20 @@ a {
   box-shadow: 0 0 0 0.3rem var(--color-primary-light);
 }
 
+/* Keyboard-only focus ring — the reset clears the UA outline, so restore a
+   visible one for keyboard users on every interactive element. */
+:focus-visible {
+  outline: 0.2rem solid var(--color-primary);
+  outline-offset: 0.2rem;
+  border-radius: var(--radius-sm);
+}
+
+/* The shipping radios are `hidden`, so surface their focus on the card label. */
+.checkout__shipping-card:has(input:focus-visible) {
+  outline: 0.2rem solid var(--color-primary);
+  outline-offset: 0.2rem;
+}
+
 /* ==========================================================================
    9. CHECKOUT BLOCK - BUTTONS
    ========================================================================== */
@@ -310,7 +332,7 @@ a {
   background: none;
   border: none;
   cursor: pointer;
-  font-family: "Vazir", system-ui, -apple-system, sans-serif;
+  font-family: var(--font);
 }
 
 .checkout__btn--add-address {
@@ -344,7 +366,7 @@ a {
   font-size: var(--font-lg);
   font-weight: 700;
   cursor: pointer;
-  font-family: "Vazir", system-ui, -apple-system, sans-serif;
+  font-family: var(--font);
   transition: var(--transition);
   letter-spacing: 0.02em;
 }
@@ -659,7 +681,7 @@ a {
   justify-content: center;
   cursor: pointer;
   padding: 0;
-  font-family: "Vazir", system-ui, -apple-system, sans-serif;
+  font-family: var(--font);
   transition: var(--transition);
   flex-shrink: 0;
 }
